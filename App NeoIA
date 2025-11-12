@@ -1,0 +1,66 @@
+import React, { useState } from "react"; import { motion } from "framer-motion";
+
+export default function NeoIA() { const [messages, setMessages] = useState([ { from: "ai", text: "Olá! Sou a NeoIA 💙 Como posso te ajudar hoje?" } ]); const [input, setInput] = useState(""); const [darkMode, setDarkMode] = useState(true); const [bubbleMode, setBubbleMode] = useState(false);
+
+const sendMessage = () => { if (!input.trim()) return; const newMessages = [...messages, { from: "user", text: input }]; setMessages(newMessages); setInput("");
+
+setTimeout(() => {
+  setMessages(prev => [...prev, { from: "ai", text: "Entendi! Em breve, responderei como uma verdadeira IA. 💡" }]);
+}, 800);
+
+};
+
+return ( <div className={${darkMode ? 'bg-black text-white' : 'bg-white text-black'} min-h-screen flex flex-col items-center p-4 transition-all}> {/* Header */} <motion.h1 className="text-4xl font-bold mb-6 select-none" style={{ textShadow: darkMode ? '0 0 15px #00bfff' : '0 0 10px #0077ff', color: '#00bfff' }} initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} > NeoIA </motion.h1>
+
+{/* Chat window */}
+  <div className="w-full max-w-md flex-1 overflow-y-auto border border-gray-700 rounded-2xl p-4 mb-4">
+    {messages.map((msg, i) => (
+      <motion.div
+        key={i}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className={`my-2 ${msg.from === 'user' ? 'text-right' : 'text-left'}`}
+      >
+        <div
+          className={`${bubbleMode ? (msg.from === 'user' ? 'bg-gray-600' : 'bg-blue-500') : ''} inline-block px-3 py-2 rounded-2xl max-w-[80%]`}
+          style={{
+            color: bubbleMode ? 'white' : (msg.from === 'user' ? (darkMode ? '#ddd' : '#222') : '#00bfff'),
+            backgroundColor: bubbleMode ? '' : 'transparent'
+          }}
+        >
+          {msg.text}
+        </div>
+      </motion.div>
+    ))}
+  </div>
+
+  {/* Input area */}
+  <div className="flex w-full max-w-md gap-2">
+    <input
+      className={`flex-1 p-3 rounded-xl outline-none border ${darkMode ? 'bg-gray-800 border-gray-600 text-white' : 'bg-gray-100 border-gray-300 text-black'}`}
+      placeholder="Digite sua mensagem..."
+      value={input}
+      onChange={(e) => setInput(e.target.value)}
+      onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
+    />
+    <button
+      onClick={sendMessage}
+      className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600 transition"
+    >
+      Enviar
+    </button>
+  </div>
+
+  {/* Controls */}
+  <div className="flex gap-4 mt-4">
+    <button onClick={() => setDarkMode(!darkMode)} className="underline text-sm">
+      Alternar tema
+    </button>
+    <button onClick={() => setBubbleMode(!bubbleMode)} className="underline text-sm">
+      Alternar modo bolhas
+    </button>
+  </div>
+</div>
+
+); }
